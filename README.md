@@ -1,6 +1,6 @@
 # Emulsión
 
-**[Abrir Emulsión en GitHub Pages](https://maxicris.github.io/emulsion/)**
+**[Abrir Emulsión en GitHub Pages](https://maxicris.github.io/emulsion/)** · [Enlace alternativo](https://emulsion-lab.maxicris.chatgpt.site/)
 
 Subí una foto y compará cómo se vería con Fujifilm 200, Lucky Color 400 y CineStill 800T. Podés ampliar cada resultado, compararlo con el original y descargarlo. La foto se procesa en tu navegador.
 
