@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f6ead6">
+  <meta name="description" content="Descubrí cómo se vería tu foto en Fujifilm 200, Lucky Color 400 y CineStill 800T. Revelá y descargá tus fotos en tu dispositivo.">
+  <link rel="icon" href="./sello.png">
+  <link rel="preload" href="./sobre.webp" as="image">
+  <title>Emulsión — Laboratorio de fotografía</title>
+  <script type="module" crossorigin src="./assets/index-dJ_Smjkj.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DeVI_17r.css">
+</head>
+<body>
+  <input id="file" type="file" accept="image/jpeg,image/png,image/webp,image/heif,image/heic,image/avif,.heic,.heif" hidden>
+  <main>
+    <section id="home" aria-label="Emulsión">
+      <div class="intro">
+        <h1><img src="./emulsion.webp" alt="Emulsión"></h1>
+        <p>Conocé como tus imagenes podrían verse sacadas con estos rollos</p>
+        <button class="upload pick" aria-label="Subir foto">
+          <img data-icon="images-square" alt="">
+          <span class="drag-hint">Arrastrá tu foto acá o</span>
+          <span class="ink"><img data-icon="upload-simple" alt="">Subir foto</span>
+        </button>
+      </div>
+      <img id="cover" src="./sobre.webp" alt="Carpeta con película y cajas de Fujifilm 200, Lucky Color 400 y CineStill 800T" draggable="false" fetchpriority="high">
+    </section>
+    <section id="results" hidden aria-label="Comparar revelados">
+      <div id="prints"></div>
+    </section>
+  </main>
+  <div id="drop" hidden>Soltá tu foto acá</div>
+  <div id="progress" role="status" hidden><span>Revelando tu foto…</span></div>
+  <div id="message" role="alert" hidden></div>
+  <dialog id="info" aria-labelledby="filmName">
+    <button class="close" aria-label="Cerrar"><img data-icon="x" alt=""></button>
+    <img id="pack" alt="">
+    <h2 id="filmName"></h2>
+    <div id="facts"></div>
+    <p id="details"></p>
+    <small>Simulación digital. La luz, el revelado y el escaneo pueden cambiar el resultado en película.</small>
+  </dialog>
+  <dialog id="viewer" aria-label="Ampliación">
+    <div class="tools">
+      <button id="minus" aria-label="Reducir"><img data-icon="magnifying-glass-minus" alt=""></button>
+      <button id="plus" aria-label="Ampliar"><img data-icon="magnifying-glass-plus" alt=""></button>
+      <button class="close" aria-label="Cerrar"><img data-icon="x" alt=""></button>
+    </div>
+    <div class="stage">
+      <div id="pan">
+        <div id="frame">
+          <img id="developed" alt="Detalle de la foto" draggable="false">
+          <img id="original" alt="Foto original" draggable="false" hidden>
+        </div>
+      </div>
+      <div id="comparison">
+        <button class="compare" role="switch" aria-checked="false">
+          <img data-icon="toggle-left" alt=""><img data-icon="toggle-right-fill" alt="">Original
+        </button>
+        <div id="divider" role="slider" tabindex="0" aria-label="Porcentaje de la foto original" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" hidden>
+          <span><img data-icon="caret-left" alt=""><img data-icon="caret-right" alt=""></span>
+        </div>
+      </div>
+      <button id="prev" aria-label="Rollo anterior"><img data-icon="caret-left" alt=""></button>
+      <button id="next" aria-label="Rollo siguiente"><img data-icon="caret-right" alt=""></button>
+    </div>
+    <div class="legend">
+      <img id="zoomPack" alt="" draggable="false">
+      <div aria-live="polite"><strong id="zoomName"></strong><p id="zoomFacts"></p></div>
+      <button id="zoomInfo" aria-label="Ver ficha del rollo" aria-haspopup="dialog"><img data-icon="info" alt=""></button>
+      <button class="save"><img data-icon="download-simple" alt=""><span>Descargar</span></button>
+    </div>
+  </dialog>
+</body>
+</html>
