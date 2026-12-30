@@ -1,0 +1,35 @@
+name: Publicar Emulsión en Pages
+on:
+  push:
+    branches: [gh-pages]
+    paths: [.github/workflows/publish-static.yml]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Verificar los archivos de Emulsión
+        run: |
+          test -s index.html
+          grep -q 'Subir foto' index.html
+          test -s sobre.webp
+          test -s assets/worker-*.js
+          test -s assets/index-*.js
+          test -s assets/index-*.css
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5
+        with:
+          path: .
+      - id: deploy
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5
